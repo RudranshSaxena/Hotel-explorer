@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>My Hotel Booking Project</title>
+  <!-- Simple stylesheet link -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Blue Navigation Bar -->
+  <div class="header-bar">
+    <div class="header-title" id="logo-click-btn" style="cursor:pointer;">StayBook Stays</div>
+    <div class="nav-buttons">
+      <button class="nav-btn active" id="explore-view-tab-btn">Explore</button>
+      
+      <button class="nav-btn" id="fav-view-tab-btn">
+        Favorites <span class="badge" id="fav-badge-count-text">0</span>
+      </button>
+      
+      <button class="nav-btn" id="bookings-view-tab-btn">
+        My Bookings <span class="badge" id="book-badge-count-text" style="background-color: #008009;">0</span>
+      </button>
+      
+      <button class="nav-btn" id="theme-btn" style="background-color:#555555;">Toggle Theme</button>
+    </div>
+  </div>
+
+  <!-- 1. EXPLORER / MAIN GRID VIEW -->
+  <div id="explore-view-pane" style="display:block;">
+    <!-- Large blue search container -->
+    <div class="hero-search-box">
+      <h1>Find places to stay in India</h1>
+      <p>Simple search database. Enter a city and check out hot deals.</p>
+      
+      <!-- Big Yellow Row Form -->
+      <div class="search-inputs-row">
+        <div class="search-input-field">
+          <input type="text" id="dest-search-input" placeholder="Enter city name (e.g. Goa, Noida, Delhi)" list="cities-data-datalist">
+          <datalist id="cities-data-datalist">
+            <option value="Ahmedabad"></option>
+            <option value="Bengaluru"></option>
+            <option value="Chennai"></option>
+            <option value="Delhi"></option>
+            <option value="Goa"></option>
+            <option value="Gurgaon"></option>
+            <option value="Hyderabad"></option>
+            <option value="Jaipur"></option>
+            <option value="Kolkata"></option>
+            <option value="Mumbai"></option>
+            <option value="Noida"></option>
+            <option value="Pune"></option>
+          </datalist>
+        </div>
+        <div class="search-input-field">
+          <input type="date" id="checkin-date-input">
+        </div>
+        <div class="search-input-field">
+          <input type="date" id="checkout-date-input">
+        </div>
+        <button class="search-go-button" id="search-go-btn">Search</button>
+      </div>
+    </div>
+
+    <!-- Main columns filters & listings -->
+    <div class="main-content">
+      
+      <!-- Filters Sidebar Box -->
+      <div class="sidebar-filters">
+        <div class="sidebar-heading">Filter Selection</div>
+        
+        <div class="filter-item-group">
+          <div class="filter-item-title">Select City Location</div>
+          <div class="city-links-list" id="city-links-container">
+            <div class="city-link selected" data-city="">All Cities</div>
+            <div class="city-link" data-city="Ahmedabad">Ahmedabad</div>
+            <div class="city-link" data-city="Bengaluru">Bengaluru</div>
+            <div class="city-link" data-city="Chennai">Chennai</div>
+            <div class="city-link" data-city="Delhi">Delhi</div>
+            <div class="city-link" data-city="Goa">Goa</div>
+            <div class="city-link" data-city="Gurgaon">Gurgaon</div>
+            <div class="city-link" data-city="Hyderabad">Hyderabad</div>
+            <div class="city-link" data-city="Jaipur">Jaipur</div>
+            <div class="city-link" data-city="Kolkata">Kolkata</div>
+            <div class="city-link" data-city="Mumbai">Mumbai</div>
+            <div class="city-link" data-city="Noida">Noida</div>
+            <div class="city-link" data-city="Pune">Pune</div>
+          </div>
+        </div>
+
+        <div class="filter-item-group">
+          <div class="filter-item-title">Price Range per Night (₹)</div>
+          <div class="price-range-inputs">
+            <input type="number" id="min-price-box" placeholder="Min Price" min="0">
+            <input type="number" id="max-price-box" placeholder="Max Price" min="0">
+          </div>
+        </div>
+
+        <div class="filter-item-group">
+          <div class="filter-item-title">Rating (1.0 to 5.0)</div>
+          <div class="price-range-inputs">
+            <input type="number" id="min-rating-box" placeholder="Min" min="1" max="5" step="0.1">
+            <input type="number" id="max-rating-box" placeholder="Max" min="1" max="5" step="0.1">
+          </div>
+        </div>
+
+        <button class="reset-btn" id="clear-filters-btn">Clear All Filters</button>
+      </div>
+
+      <!-- Listings target area -->
+      <div class="listings-column">
+        <div class="listings-header">
+          <div class="listings-count-text" id="listing-results-total-text">Loading hotels list...</div>
+          <div class="sort-selector">
+            <span>Sort by:</span>
+            <select id="sort-select-menu">
+              <option value="" selected>Default sorting</option>
+              <option value="price">Price: Low to High</option>
+              <option value="-price">Price: High to Low</option>
+              <option value="-rating">Rating: High to Low</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Render grid -->
+        <div class="hotels-list" id="hotels-grid-target">
+          <!-- Skeletons loaded via JS -->
+        </div>
+
+        <!-- Simple pagination row -->
+        <div class="pagination-row">
+          <button class="pag-btn" id="pag-back-btn" disabled>&larr; Back</button>
+          <span class="pag-label" id="pag-number-info-label">Page 1</span>
+          <button class="pag-btn" id="pag-forward-btn" disabled>Next &rarr;</button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 2. FAVORITES VIEW PAGE -->
+  <div id="favorites-view-pane" class="view-page">
+    <div style="margin-bottom: 20px;">
+      <h2>My Saved Favorites</h2>
+      <p style="color:#777777; font-size:14px; margin:0;">Here are all the stays you saved as favorite bookmarks.</p>
+    </div>
+    <div class="hotels-list" id="favorites-list-target">
+      <!-- Dynamic list -->
+    </div>
+  </div>
+
+  <!-- 3. MY BOOKINGS VIEW PAGE -->
+  <div id="bookings-view-pane" class="view-page">
+    <div style="margin-bottom: 20px;">
+      <h2>My Booking Logs</h2>
+      <p style="color:#777777; font-size:14px; margin:0;">Track and cancel your booking simulations here.</p>
+    </div>
+    <div class="bookings-grid" id="bookings-list-target">
+      <!-- Dynamic list -->
+    </div>
+  </div>
+
+  <!-- BOTTOM COMPARISON DRAWER STRIP -->
+  <div class="compare-drawer-bar" id="compare-drawer-strip">
+    <div class="compare-pills-list" id="compare-pills-list-target">
+      <!-- Dynamic pills -->
+    </div>
+    <button class="compare-submit-btn" id="compare-submit-trigger-btn">Compare Selected Stays</button>
+  </div>
+
+  <!-- DETAILS DIALOG MODAL -->
+  <div class="modal-background" id="details-modal-window">
+    <div class="modal-box">
+      <!-- Dynamic -->
+    </div>
+  </div>
+
+  <!-- COMPARE TABLE DIALOG MODAL -->
+  <div class="modal-background" id="compare-modal-window">
+    <div class="modal-box">
+      <!-- Dynamic -->
+    </div>
+  </div>
+
+  <!-- Simple script link (Not type="module" to prevent file:// CORS bugs) -->
+  <script src="script.js"></script>
+</body>
+</html>
